@@ -2,9 +2,9 @@ from pathlib import Path
 import pandas as pd
 
 folder = Path(__file__).parent
-constant = 0.5          # how much to trust the latest year
-trend_constant = 0.3    # how quickly the trend can change
-rain_share = 0.6        # assumed share of groundwater refill that comes from rain
+constant = 0.5         
+trend_constant = 0.3    
+rain_share = 0.6       
 
 # 1. RAINFALL (no trend)
 rain = pd.read_excel(folder / "rainfall.xlsx", usecols=[0, 1])
@@ -116,13 +116,13 @@ colours = []
 statuses = []
 for change in wells["change"]:
     if change > 2:
-        colours.append([220, 50, 50])      # red
+        colours.append([220, 50, 50])      
         statuses.append("FALLING FAST")
     elif change > 0:
-        colours.append([240, 170, 0])      # yellow
+        colours.append([240, 170, 0])      
         statuses.append("FALLING")
     else:
-        colours.append([40, 160, 80])      # green
+        colours.append([40, 160, 80])      
         statuses.append("STABLE OR RISING")
 wells["colour"] = colours
 wells["status"] = statuses
